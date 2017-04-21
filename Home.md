@@ -32,7 +32,7 @@ where:
 * `P` is the terminal cost weight
 * `info` is a Matlab structure containing some general information about the problem (the expected number of FLOPS and the name or header of possible additional files).
 
-The command `falcopt.generateCode` can be executed by specifying additional arguments, which allow one to consider e.g. additional constraints, tolerances or other preferences. The syntax is:
+The command `falcopt.generateCode` can be executed by specifying additional arguments, which allow one to consider e.g. additional constraints and their automatic differentiation, tolerances or other preferences. The syntax is:
 
 `info = falcopt.generateCode(dynamics, N, nx, nu, Q, P, R, <option>, <value>, ..., <option>, <value>);` 
 
