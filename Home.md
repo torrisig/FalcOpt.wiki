@@ -14,6 +14,47 @@ Add the folder +FalcOpt to your Matlab path.
 
 ## Setting the problem
 
+To solve the optimization problem presented above, first we run an offline code generation procedure which builds the required C (and possibly mex) functions. Then, the code is called in real-time at every time step _k_ in a receding horizon fashion.
+
+### Code generation
+
+The code is generated via the following command:
+
+`info = falcopt.generateCode(dynamics, N, nx, nu, Q, P, R);`
+
+where:
+* `dynamics` is a Matlab function handle containing the nonlinear discretized dynamics _f_;
+* `N` is the prediction horizon
+* `nx` is the state dimension
+* `nu` is the input dimension
+* `Q` is the state cost weight
+* `R` is the input cost weight
+* `P` is the terminal cost weight
+* `info` is a Matlab structure containing some general information about the problem (the expected number of FLOPS and the name or header of possible additional files).
+
+The command `falcopt.generateCode` can be executed by specifying additional arguments, which allow one to consider e.g. additional constraints, tolerances or other preferences. The syntax is:
+
+`info = falcopt.generateCode(dynamics, N, nx, nu, Q, P, R, <option>, <value>, ..., <option>, <value>);` 
+
+where the additional options are given in Matlab by executing the command `help falcopt.generateCode`.
+
+### Call the solver
+
+Once that the solver is generated, the function is called in Matlab via the following command:
+
+`[u, flag, info] = my_code(x0, u_sequence);`
+
+where:
+* 'my_code' or an user defined name is the mex function calling the homonym C file  
+* `x0` is the initial state
+* `u_sequence` is a warm-start sequence of the _N_ predicted inputs
+and additional arguments such as desired real-time references, terminal constraints parameters can be set in the code generation phase (check out Matlab `help falcopt.generateCode`).
+
+The outputs are the following:
+* `u` is the first input, result of the optimization problem, ready to be applied to the system
+* `flag` is the exitflag of the optimization problem (>0 successful, 0 max number of iteration reached, <0 an error has occurred - the problem may be infeasible)
+* `info` is a struct containing additional information, such as iterations, solve time, optimal value of the objective function and full predicted states and inputs. The amount of information can be selected during the code generation phase (check out Matlab `help falcopt.generateCode`). 
+
 ## FAQ
 
 **What compiler is required?** 
@@ -21,7 +62,7 @@ Add the folder +FalcOpt to your Matlab path.
 For the mex compilation, a C compiler must be installed and correctly interfaced to Matlab. Use the command `mex -setup` in Matlab to check your current compiler. The software was successfully tested in Matlab 2016b with the following compilers:
 
 * Linux: GCC compiler
-* Mac: cLang compiler via XCode 7
+* Mac: clang compiler via XCode 7
 * Windows: Visual Studio C++ 2015
 
 
