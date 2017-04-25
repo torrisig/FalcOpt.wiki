@@ -63,7 +63,7 @@ For the mex compilation, a C compiler must be installed and correctly interfaced
 
 * Linux: GCC compiler
 * Mac: clang compiler via XCode 7
-* Windows: Visual Studio C++ 2015
+* Windows: Microsoft SDK 7.1, Intel Parallel Studio XE 2016, Visual Studio C++ 2015
 
 
 
