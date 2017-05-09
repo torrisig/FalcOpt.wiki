@@ -1,4 +1,4 @@
-![](https://raw.githubusercontent.com/torrisig/FalcOpt/master/logo/logo.jpg =250x)
+![](https://raw.githubusercontent.com/torrisig/FalcOpt/master/logo/logo.jpg)
 
 # Solving efficient nonlinear Model Predictive Control problems with FalcOpt
 
