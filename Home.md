@@ -1,8 +1,9 @@
-<img src="https://raw.githubusercontent.com/torrisig/FalcOpt/master/logo/logo.png"  width="350"  />
+<center><img src="https://raw.githubusercontent.com/torrisig/FalcOpt/master/logo/logo.png"  width="350"  /></center>
 
 # Solving efficient nonlinear Model Predictive Control problems with FalcOpt
 
 **FalcOpt stands for First-order Algorithm via Linearization of Constraints for OPTimization. It allows the user to solve nonlinear Model Predictive Control problems via a novel first-order algorithm presented in [[1](https://arxiv.org/abs/1610.06834)]. This tool works in Matlab and it allows one to automatically generate the C code to solve a custom-made control problem, together with the MEX interface. It heavily exploits sparsity of the problem and it is specifically indicated for time-critical applications.**
+***
 
 The nonlinear Model Predictive Control problem that we aim to solve is:
 
@@ -66,8 +67,3 @@ For the mex compilation, a C compiler must be installed and correctly interfaced
 * Linux: GCC compiler
 * Mac: clang compiler via XCode 7
 * Windows: Microsoft SDK 7.1, Intel Parallel Studio XE 2016, Visual Studio C++ 2015
-
-
-
-
-
