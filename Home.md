@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/torrisig/FalcOpt/master/logo/logo.png"  width="350"  />
+<p align="center"><img src="https://raw.githubusercontent.com/torrisig/FalcOpt/master/logo/logo.png"  width="350"  /></p>
 
 # Solving efficient nonlinear Model Predictive Control problems with FalcOpt
 
