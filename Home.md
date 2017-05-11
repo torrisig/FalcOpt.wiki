@@ -57,6 +57,24 @@ The outputs are the following:
 * `flag` is the exitflag of the optimization problem (>0 successful, 0 max number of iteration reached, <0 an error has occurred - the problem may be infeasible)
 * `info` is a struct containing additional information, such as iterations, solve time, optimal value of the objective function and full predicted states and inputs. The amount of information can be selected during the code generation phase (check out Matlab `help falcopt.generateCode`). 
 
+## Credits
+
+FalcOpt has been designed by Giampaolo Torrisi, Damian Frick and Tommaso Robbiani at the Automatic Control Laboratory, ETH Zurich, Switzerland. Scientific contributors to the work are Dr. Sergio Grammatico, Prof. Roy S. Smith and Prof. Manfred Morari. If you wish to use FalcOpt for your own research, please cite one of the following references:
+
+@MISC{FalcOpt,
+  author = {Torrisi, Giampaolo and Frick, Damian and Robbiani, Tommaso and Grammatico, Sergio and Smith, Roy S. and Morari, Manfred},
+  title = {{FalcOpt: First-order Algorithm via Linearization of Constraints for OPTimization}},
+  howpublished = {{\nobreak{\url{https://github.com/torrisig/FalcOpt}}}},
+  month = {May},
+  year = {2017}
+}
+
+@article{FalcOpt_Theory,
+  title={A Projected Gradient and constraint linearization method for nonlinear model predictive control},
+  author={Torrisi, Giampaolo and Grammatico, Sergio and Smith, Roy S. and Morari, Manfred},
+  journal = {Under review with SIAM Journal on Control and Optimization (available online:  \nobreak{\url{http://arxiv.org/abs/1610.06834}}) }
+}
+
 ## FAQ
 
 **What compiler is required?** 
