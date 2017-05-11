@@ -70,8 +70,8 @@ FalcOpt has been designed by Giampaolo Torrisi, Damian Frick and Tommaso Robbian
 }
 
 @article{FalcOpt_Theory,  
-  title={A Projected Gradient and constraint linearization method for nonlinear model predictive control},  
   author={Torrisi, Giampaolo and Grammatico, Sergio and Smith, Roy S. and Morari, Manfred},  
+  title={A Projected Gradient and constraint linearization method for nonlinear model predictive control},    
   journal = {Under review with SIAM Journal on Control and Optimization (available online:  \nobreak{\url{http://arxiv.org/abs/1610.06834}}) }  
 }
 
