@@ -22,21 +22,26 @@ To solve the optimization problem presented above, first we run an offline code 
 
 The code is generated via the following command:
 
-`info = falcopt.generateCode(dynamics, N, nx, nu, Q, P, R);`
+`info = falcopt.generateCode(dynamics, N, nx, nu, objective);`
 
 where:
 * `dynamics` is a Matlab function handle containing the nonlinear discretized dynamics _f_;
 * `N` is the prediction horizon
 * `nx` is the state dimension
 * `nu` is the input dimension
-* `Q` is the state cost weight
-* `R` is the input cost weight
-* `P` is the terminal cost weight
+* `objective` is a Matlab structure with fields:
+     1. quadratic cost function
+         *  `.Q` is the state cost weight
+         *  `.R` is the input cost weight
+         *  `.P` is the terminal state cost weight
+     2. general nonlinear cost function
+         *  `.nonlinear` is the function ![cost_i](http://mathurl.com/ycau3cp3.png)
+         *  `.nonlinearN` is the function ![cost_N](http://mathurl.com/ybpetkl7.png)
 * `info` is a Matlab structure containing some general information about the problem (the expected number of FLOPS and the name or header of possible additional files).
 
 The command `falcopt.generateCode` can be executed by specifying additional arguments, which allow one to consider e.g. additional constraints and their automatic differentiation, tolerances or other preferences. The syntax is:
 
-`info = falcopt.generateCode(dynamics, N, nx, nu, Q, P, R, <option>, <value>, ..., <option>, <value>);` 
+`info = falcopt.generateCode(dynamics, N, nx, nu, objective, <option>, <value>, ..., <option>, <value>);` 
 
 where the additional options are given in Matlab by executing the command `help falcopt.generateCode`.
 
