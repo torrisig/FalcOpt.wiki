@@ -6,9 +6,9 @@
 
 The nonlinear Model Predictive Control problem that we aim to solve is:
 
-![<opt problem>](http://mathurl.com/ydz686wc)
+![<opt problem>](http://mathurl.com/ydz686wc.png)
 
-where the index _j_ spans the predicted horizon state _x_ and input _u_ in the horizon _N_. The bounds satisfy _a_ < _b_  componentwise, _c_ > 0. _![ell](http://mathurl.com/yas44mk7.png)_  are general nonlinear functions. The discrete-time dynamics, _f_, can be nonlinear and the nonlinear function _n_ can be nonconvex. Besides the dynamics, all of the other constraints can be missing.
+where the index _j_ spans the predicted horizon state _x_ and input _u_ in the horizon _N_. The bounds satisfy _a_ < _b_  componentwise and _c_ > 0. _![ell](http://mathurl.com/yas44mk7.png)_  are general nonlinear functions. The discrete-time dynamics, _f_, can be nonlinear and the nonlinear function _n_ can be nonconvex. Besides the dynamics, all of the other constraints can be missing.
 
 ## Installation
 
