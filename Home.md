@@ -62,6 +62,15 @@ The outputs are the following:
 * `flag` is the exitflag of the optimization problem (>0 successful, 0 max number of iteration reached, <0 an error has occurred - the problem may be infeasible)
 * `info` is a struct containing additional information, such as iterations, solve time, optimal value of the objective function and full predicted states and inputs. The amount of information can be selected during the code generation phase (check out Matlab `help falcopt.generateCode`). 
 
+#### Call the solver in Simulink
+Another way to employ the solver is to generate a Simulink block. This is done by changing the option `simulink`:
+
+`info = falcopt.generateCode(..., 'simulink', true, ...);` 
+
+FalcOpt builds automatically a Simulink block, interfacing the C file via S-Function. The block can be directly used in a simulation, for example:
+
+<p align="center"><img src="https://raw.githubusercontent.com/torrisig/FalcOpt/master/wiki/simulink_simulation.png" /></p>
+
 ## Credits
 
 FalcOpt has been designed by Giampaolo Torrisi, Damian Frick and Tommaso Robbiani at the Automatic Control Laboratory, ETH Zurich, Switzerland. Scientific contributors to the work are Dr. Sergio Grammatico, Prof. Roy S. Smith and Prof. Manfred Morari. If you wish to use FalcOpt for your own research, please cite one of the following references:
