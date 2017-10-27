@@ -63,9 +63,9 @@ The outputs are the following:
 * `info` is a struct containing additional information, such as iterations, solve time, optimal value of the objective function and full predicted states and inputs. The amount of information can be selected during the code generation phase (check out Matlab `help falcopt.generateCode`). 
 
 #### Call the solver in Simulink
-Another way to employ the solver is to generate a Simulink block. This is done by changing the option `simulink`:
+Another way to employ the solver is to generate a Simulink block. This is done by changing the option `buildTypes`:
 
-`info = falcopt.generateCode(..., 'simulink', true, ...);` 
+`info = falcopt.generateCode(..., 'buildTypes', {'simulink'}, ...);` 
 
 FalcOpt builds automatically a Simulink block, interfacing the C file via S-Function. The block can be directly used in a simulation, for example:
 
